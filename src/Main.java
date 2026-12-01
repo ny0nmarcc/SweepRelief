@@ -9,13 +9,11 @@ public class Main {
         ArrayList<Household> households = new ArrayList<>();
         int txCounter = 1;
 
-        // Seed Data: Warehouse Supplies
         warehouse.add(new InventoryItem("INV-01", "Standard Food Pack", "Food", 50, "2027-12-01"));
         warehouse.add(new InventoryItem("INV-02", "Amlodipine 5mg", "Medicine", 12, "2028-06-15"));
         warehouse.add(new InventoryItem("INV-03", "Infant Formula Stage 1", "Nutrition", 8, "2027-04-10"));
-        warehouse.add(new InventoryItem("INV-04", "Paracetamol 500mg", "Medicine", 30, "2025-01-01")); // Expired sample
+        warehouse.add(new InventoryItem("INV-04", "Paracetamol 500mg", "Medicine", 30, "2025-01-01"));
 
-        // Seed Data: Sample Registered Household
         Household h1 = new Household(101, "Purok 2, Brgy. San Jose");
         h1.addMember(new GeneralResident("RES-01", "Juan Dela Cruz", 38));
         h1.addMember(new SeniorCitizen("RES-02", "Lola Maria Dela Cruz", 74, "Amlodipine 5mg"));
@@ -29,12 +27,13 @@ public class Main {
             System.out.println("2. View Registered Households & Vulnerability Needs");
             System.out.println("3. Register New Household");
             System.out.println("4. Dispatch Targeted Relief to Household");
-            System.out.println("5. Exit");
+            System.out.println("5. Add New Warehouse Item");
+            System.out.println("6. Exit");
             System.out.print("Select an option: ");
 
             try {
                 int choice = scanner.nextInt();
-                scanner.nextLine(); // Clear buffer
+                scanner.nextLine();
 
                 switch (choice) {
                     case 1:
@@ -66,7 +65,7 @@ public class Main {
                         scanner.nextLine();
 
                         for (int i = 1; i <= count; i++) {
-                            System.out.println("Member #" + i + " Type: [1] General  [2] Senior Citizen  [3] Infant");
+                            System.out.print("Member #" + i + " Type (1-General, 2-Senior Citizen, 3-Infant): ");
                             int type = scanner.nextInt();
                             scanner.nextLine();
                             System.out.print("Full Name: ");
@@ -76,7 +75,7 @@ public class Main {
                             scanner.nextLine();
 
                             if (type == 2) {
-                                System.out.print("Required Maintenance Med (e.g., Amlodipine 5mg): ");
+                                System.out.print("Required Maintenance Med (e.g., Losartan 50mg): ");
                                 String med = scanner.nextLine();
                                 newHouse.addMember(new SeniorCitizen("RES-" + id + i, name, age, med));
                             } else if (type == 3) {
@@ -118,16 +117,33 @@ public class Main {
                         break;
 
                     case 5:
+                        System.out.print("Enter Item ID (e.g., INV-05): ");
+                        String itemId = scanner.nextLine();
+                        System.out.print("Enter Item Name (e.g., Losartan 50mg): ");
+                        String itemName = scanner.nextLine();
+                        System.out.print("Enter Category (Food / Medicine / Nutrition): ");
+                        String category = scanner.nextLine();
+                        System.out.print("Enter Stock Quantity: ");
+                        int qty = scanner.nextInt();
+                        scanner.nextLine();
+                        System.out.print("Enter Expiration Date (YYYY-MM-DD): ");
+                        String expDate = scanner.nextLine();
+
+                        warehouse.add(new InventoryItem(itemId, itemName, category, qty, expDate));
+                        System.out.println(itemName + " added to warehouse inventory!");
+                        break;
+
+                    case 6:
                         running = false;
                         System.out.println("Exiting SweepRelief System. Stay safe!");
                         break;
 
                     default:
-                        System.out.println("Invalid option. Please choose 1-5.");
+                        System.out.println("Invalid option. Please choose 1-6.");
                 }
             } catch (InputMismatchException e) {
                 System.out.println("[INPUT ERROR] Please enter a valid number!");
-                scanner.nextLine(); // Clear invalid input
+                scanner.nextLine();
             }
         }
         scanner.close();
