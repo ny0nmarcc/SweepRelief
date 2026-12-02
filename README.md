@@ -97,9 +97,9 @@ During relief allocation in DistributionLog.java, the system iterates through a 
 - Follow the on-screen console menu prompts to view inventory, inspect households, register new families, or dispatch targeted relief.
 
 ## Sample Screenshots
-- Warehouse Inventory & Expiration Status: screenshots/menu.jpg
-- Targeted Aid Dispatch & Official Receipt: screenshots/02-dispatch-receipt.png
-- Security Guardrail / Duplicate Claim Exception Block: screenshots/03-exception-block.png
+
+![SweepRelief Console Menu](screenshots/menu.jpg)
+
 
 ## Known Limitations
 - Volatile Memory Storage: Data is stored in runtime ArrayList structures and resets when the console application exits (no external SQL database connection yet).
