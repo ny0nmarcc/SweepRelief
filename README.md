@@ -100,6 +100,28 @@ During relief allocation in DistributionLog.java, the system iterates through a 
 
 ![SweepRelief Console Menu](screenshots/menu.jpg)
 
+### Console Main Menu
+![SweepRelief Console Menu](screenshots/menu.jpg)
+
+### Option 1: View Warehouse Inventory
+![Option 1 - View Inventory](screenshots/option%201.jpg)
+
+### Option 2: View Registered Households & Vulnerability Needs
+![Option 2 - View Households](screenshots/option%202.jpg)
+
+### Option 3: Register New Household
+![Option 3 - Register Household](screenshots/option%203.jpg)
+
+### Option 4: Dispatch Targeted Relief to Household
+![Option 4 - Dispatch Relief](screenshots/option%204.jpg)
+
+### Option 5: Add New Warehouse Item
+![Option 5 - Add Item](screenshots/option%205.jpg)
+
+### Option 6: Exit System
+![Option 6 - Exit System](screenshots/option%206.jpg)
+
+
 
 ## Known Limitations
 - Volatile Memory Storage: Data is stored in runtime ArrayList structures and resets when the console application exits (no external SQL database connection yet).
