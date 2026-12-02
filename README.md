@@ -112,7 +112,7 @@ During relief allocation in DistributionLog.java, the system iterates through a 
 - Warehouse Restocking & Expiration Alerts: Add an administrative menu option to restock supplies and generate an automated report of items expiring within 30 days.
 
 ## Project Contributors
-- Austria, Leonna May D. ([ctrlxastra])
-- Costales, Johnmarc Alexei R. ([ny0nmarcc])
-- Diona, Jhe Ann E. ([jhee])
-- Flores, Airene E. ([rayneyyy-16])
+- Austria, Leonna May D. (ctrlxastra)
+- Costales, Johnmarc Alexei R. (ny0nmarcc)
+- Diona, Jhe Ann E. (jhee)
+- Flores, Airene E. (rayneyyy-16)
