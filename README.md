@@ -36,6 +36,10 @@ Specific Objectives:
 - Version Control & Repository Hosting: Git & GitHub
 
 ## Team Members and Roles
+- [Costales, Johnmarc Alexei R.] – Project Lead & Core System Architect (Designed the main OOP structure, Resident hierarchy, and DistributionLog matching engine)
+- [Diona, Jhe Ann E.] – Backend & Inventory Logic Developer (Implemented InventoryItem expiration guardrails, stock tracking, and custom Exception Handling)
+- [Austria, Leonna May B.] – Console Interface & QA Tester (Developed the Scanner interactive menu, seed data simulation, and edge-case testing)
+- [Flores, Airene E.] – Documentation & UML Designer (Authored the Project Proposal, UML Class Diagram, and GitHub repository documentation)
 
 
 ## OOP Concepts Demonstrated
@@ -108,3 +112,7 @@ During relief allocation in DistributionLog.java, the system iterates through a 
 - Warehouse Restocking & Expiration Alerts: Add an administrative menu option to restock supplies and generate an automated report of items expiring within 30 days.
 
 ## Project Contributors
+- [Austria, Leonna May D.] ([ctrlxastra])
+- [Costales, Johnmarc Alexei R.] ([ny0nmarcc])
+- [Diona, Jhe Ann E.] ([jhee])
+- [Flores, Airene E.] ([rayneyyy-16])
