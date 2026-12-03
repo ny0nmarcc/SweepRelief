@@ -1,3 +1,4 @@
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -38,114 +39,141 @@ public class Main {
                 switch (choice) {
                     case 1:
                         System.out.println("\n--- BARANGAY WAREHOUSE INVENTORY ---");
-                        for (InventoryItem item : warehouse) {
-                            String status = item.isExpired() ? "[EXPIRED]" : "[VALID]";
-                            System.out.println(item.getItemId() + " | " + item.getItemName() +
-                                    " | Qty: " + item.getStockQuantity() +
-                                    " | Exp: " + item.getExpirationDate() + " " + status);
+                        if (warehouse.isEmpty()) {
+                            System.out.println("Warehouse inventory is currently empty.");
+                        } else {
+                            for (InventoryItem item : warehouse) {
+                                String status = item.isExpired() ? "[EXPIRED]" : "[VALID]";
+                                System.out.println(item.getItemId() + " | " + item.getItemName() +
+                                        " | Qty: " + item.getStockQuantity() +
+                                        " | Exp: " + item.getExpirationDate() + " " + status);
+                            }
                         }
                         break;
 
                     case 2:
-                        for (Household h : households) {
-                            h.reviewHouseholdNeeds();
+                        if (households.isEmpty()) {
+                            System.out.println("No households registered yet.");
+                        } else {
+                            for (Household h : households) {
+                                h.reviewHouseholdNeeds();
+                            }
                         }
                         break;
 
                     case 3:
-                        System.out.print("Enter new Household ID (number): ");
-                        int id = scanner.nextInt();
-                        scanner.nextLine();
-                        System.out.print("Enter Address: ");
-                        String addr = scanner.nextLine();
-                        Household newHouse = new Household(id, addr);
-
-                        System.out.print("How many family members to register? ");
-                        int count = scanner.nextInt();
-                        scanner.nextLine();
-
-                        for (int i = 1; i <= count; i++) {
-                            System.out.print("Member #" + i + " Type (1-General, 2-Senior Citizen, 3-Infant): ");
-                            int type = scanner.nextInt();
+                        try {
+                            System.out.print("Enter new Household ID (positive number): ");
+                            int id = scanner.nextInt();
                             scanner.nextLine();
-                            System.out.print("Full Name: ");
-                            String name = scanner.nextLine();
-                            System.out.print("Age (in years, or months if Infant): ");
-                            int age = scanner.nextInt();
-                            scanner.nextLine();
-
-                            if (type == 2) {
-                                System.out.print("Required Maintenance Med (e.g., Losartan 50mg): ");
-                                String med = scanner.nextLine();
-                                newHouse.addMember(new SeniorCitizen("RES-" + id + i, name, age, med));
-                            } else if (type == 3) {
-                                System.out.print("Required Formula (e.g., Infant Formula Stage 1): ");
-                                String formula = scanner.nextLine();
-                                newHouse.addMember(new Infant("RES-" + id + i, name, age, formula));
-                            } else {
-                                newHouse.addMember(new GeneralResident("RES-" + id + i, name, age));
+                            if (id <= 0) {
+                                throw new IllegalArgumentException("Household ID must be a positive number!");
                             }
+                            for (Household existing : households) {
+                                if (existing.getHouseholdId() == id) {
+                                    throw new IllegalArgumentException("Household ID #" + id + " is already registered!");
+                                }
+                            }
+
+                            System.out.print("Enter Address: ");
+                            String addr = scanner.nextLine().trim();
+                            if (addr.isEmpty()) {
+                                throw new IllegalArgumentException("Address cannot be blank!");
+                            }
+
+                            System.out.print("How many family members to register? ");
+                            int count = scanner.nextInt();
+                            scanner.nextLine();
+                            if (count <= 0) {
+                                throw new IllegalArgumentException("A household must have at least 1 member!");
+                            }
+
+                            Household newHouse = new Household(id, addr);
+
+                            for (int i = 1; i <= count; i++) {
+                                System.out.print("Member #" + i + " Type (1-General, 2-Senior Citizen, 3-Infant): ");
+                                int type = scanner.nextInt();
+                                scanner.nextLine();
+                                if (type < 1 || type > 3) {
+                                    throw new IllegalArgumentException("Invalid member type! Choose 1, 2, or 3 only.");
+                                }
+
+                                System.out.print("Full Name: ");
+                                String name = scanner.nextLine().trim();
+                                if (name.isEmpty()) {
+                                    throw new IllegalArgumentException("Member name cannot be blank!");
+                                }
+
+                                System.out.print("Age (in years, or months if Infant): ");
+                                int age = scanner.nextInt();
+                                scanner.nextLine();
+                                if (age < 0 || age > 130) {
+                                    throw new IllegalArgumentException("Please enter a realistic age (0-130)!");
+                                }
+
+                                if (type == 2) {
+                                    System.out.print("Required Maintenance Med (e.g., Losartan 50mg): ");
+                                    String med = scanner.nextLine().trim();
+                                    if (med.isEmpty()) {
+                                        throw new IllegalArgumentException("Maintenance medicine cannot be blank!");
+                                    }
+                                    newHouse.addMember(new SeniorCitizen("RES-" + id + i, name, age, med));
+                                } else if (type == 3) {
+                                    System.out.print("Required Formula (e.g., Infant Formula Stage 1): ");
+                                    String formula = scanner.nextLine().trim();
+                                    if (formula.isEmpty()) {
+                                        throw new IllegalArgumentException("Infant formula type cannot be blank!");
+                                    }
+                                    newHouse.addMember(new Infant("RES-" + id + i, name, age, formula));
+                                } else {
+                                    newHouse.addMember(new GeneralResident("RES-" + id + i, name, age));
+                                }
+                            }
+                            households.add(newHouse);
+                            System.out.println("Household #" + id + " registered successfully!");
+                        } catch (InputMismatchException e) {
+                            System.out.println("[INPUT ERROR] Invalid number entered! Household registration cancelled.");
+                            scanner.nextLine();
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("[VALIDATION ERROR] " + e.getMessage());
                         }
-                        households.add(newHouse);
-                        System.out.println("Household #" + id + " registered successfully!");
                         break;
 
                     case 4:
-                        System.out.print("Enter Household ID to receive aid: ");
-                        int targetId = scanner.nextInt();
-                        scanner.nextLine();
+                        try {
+                            System.out.print("Enter Household ID to receive aid: ");
+                            int targetId = scanner.nextInt();
+                            scanner.nextLine();
 
-                        Household found = null;
-                        for (Household h : households) {
-                            if (h.getHouseholdId() == targetId) {
-                                found = h;
-                                break;
+                            Household found = null;
+                            for (Household h : households) {
+                                if (h.getHouseholdId() == targetId) {
+                                    found = h;
+                                    break;
+                                }
                             }
-                        }
 
-                        if (found == null) {
-                            System.out.println("Household ID not found.");
-                        } else {
-                            try {
+                            if (found == null) {
+                                System.out.println("[NOT FOUND] Household ID #" + targetId + " does not exist.");
+                            } else {
                                 String txId = String.format("TXN-2026-%03d", txCounter++);
                                 DistributionLog log = new DistributionLog(txId, found);
                                 log.processDistribution(warehouse);
-                            } catch (AlreadyClaimedException e) {
-                                System.out.println("   [SECURITY BLOCK] " + e.getMessage());
                             }
+                        } catch (InputMismatchException e) {
+                            System.out.println("[INPUT ERROR] Household ID must be a valid number!");
+                            scanner.nextLine();
+                        } catch (AlreadyClaimedException e) {
+                            System.out.println("   [SECURITY BLOCK] " + e.getMessage());
                         }
                         break;
 
                     case 5:
-                        System.out.print("Enter Item ID (e.g., INV-05): ");
-                        String itemId = scanner.nextLine();
-                        System.out.print("Enter Item Name (e.g., Losartan 50mg): ");
-                        String itemName = scanner.nextLine();
-                        System.out.print("Enter Category (Food / Medicine / Nutrition): ");
-                        String category = scanner.nextLine();
-                        System.out.print("Enter Stock Quantity: ");
-                        int qty = scanner.nextInt();
-                        scanner.nextLine();
-                        System.out.print("Enter Expiration Date (YYYY-MM-DD): ");
-                        String expDate = scanner.nextLine();
-
-                        warehouse.add(new InventoryItem(itemId, itemName, category, qty, expDate));
-                        System.out.println(itemName + " added to warehouse inventory!");
-                        break;
-
-                    case 6:
-                        running = false;
-                        System.out.println("Exiting SweepRelief System. Stay safe!");
-                        break;
-
-                    default:
-                        System.out.println("Invalid option. Please choose 1-6.");
-                }
-            } catch (InputMismatchException e) {
-                System.out.println("[INPUT ERROR] Please enter a valid number!");
-                scanner.nextLine();
-            }
-        }
-        scanner.close();
-    }
-}
+                        try {
+                            System.out.print("Enter Item ID (e.g., INV-05): ");
+                            String itemId = scanner.nextLine().trim();
+                            if (itemId.isEmpty()) {
+                                throw new IllegalArgumentException("Item ID cannot be blank!");
+                            }
+                            for (InventoryItem existingItem : warehouse) {
+                                if (existingItem.getItemId().equalsIgnoreCase(itemId)) {
