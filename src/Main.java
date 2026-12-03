@@ -177,3 +177,61 @@ public class Main {
                             }
                             for (InventoryItem existingItem : warehouse) {
                                 if (existingItem.getItemId().equalsIgnoreCase(itemId)) {
+                                                                        throw new IllegalArgumentException("Item ID " + itemId + " already exists in warehouse!");
+                                }
+                            }
+
+                            System.out.print("Enter Item Name (e.g., Losartan 50mg): ");
+                            String itemName = scanner.nextLine().trim();
+                            if (itemName.isEmpty()) {
+                                throw new IllegalArgumentException("Item name cannot be blank!");
+                            }
+
+                            System.out.print("Enter Category (Food / Medicine / Nutrition): ");
+                            String category = scanner.nextLine().trim();
+                            if (category.isEmpty()) {
+                                throw new IllegalArgumentException("Category cannot be blank!");
+                            }
+
+                            System.out.print("Enter Stock Quantity: ");
+                            int qty = scanner.nextInt();
+                            scanner.nextLine();
+                            if (qty <= 0) {
+                                throw new IllegalArgumentException("Stock quantity must be greater than 0!");
+                            }
+
+                            System.out.print("Enter Expiration Date (YYYY-MM-DD): ");
+                            String expDate = scanner.nextLine().trim();
+
+                            warehouse.add(new InventoryItem(itemId, itemName, category, qty, expDate));
+                            System.out.println(itemName + " added to warehouse inventory!");
+                        } catch (DateTimeParseException e) {
+                            System.out.println("[DATE ERROR] Invalid calendar date! Use YYYY-MM-DD format (e.g., 2028-05-15).");
+                        } catch (InputMismatchException e) {
+                            System.out.println("[INPUT ERROR] Stock quantity must be a valid whole number!");
+                            scanner.nextLine();
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("[VALIDATION ERROR] " + e.getMessage());
+                        }
+                        break;
+
+                    case 6:
+                        running = false;
+                        System.out.println("Exiting SweepRelief System. Stay safe!");
+                        break;
+
+                    default:
+                        System.out.println("[INVALID OPTION] Please choose a number from 1 to 6.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("[INPUT ERROR] Menu choice must be a number (1-6)!");
+                scanner.nextLine();
+            } catch (Exception e) {
+                System.out.println("[SYSTEM ERROR] Something went wrong: " + e.getMessage());
+            }
+        }
+        scanner.close();
+    }
+}
+
+                                    
