@@ -176,8 +176,7 @@ public class Main {
                                 throw new IllegalArgumentException("Item ID cannot be blank!");
                             }
                             for (InventoryItem existingItem : warehouse) {
-                                if (existingItem.getItemId().equalsIgnoreCase(itemId)) {
-                                                                        throw new IllegalArgumentException("Item ID " + itemId + " already exists in warehouse!");
+                                if (existingItem.getItemId().equalsIgnoreCase(itemId)) {                                    throw new IllegalArgumentException("Item ID " + itemId + " already exists in warehouse!");
                                 }
                             }
 
@@ -234,4 +233,3 @@ public class Main {
     }
 }
 
-                                    
